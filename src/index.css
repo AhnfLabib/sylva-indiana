@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #fafaf8;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #f3f3ef;
+  --color-ink: #171916;
+  --color-ink-muted: #565c54;
+  --color-ink-faint: #7d847a;
+  --color-hairline: #e4e4dd;
+  --color-hairline-strong: #cfcfc5;
+
+  --color-ecm: #1b5e4b;
+  --color-ecm-soft: #e9f3ef;
+  --color-am: #b4691e;
+  --color-am-soft: #f9f0e4;
+  --color-flux: #25638f;
+  --color-alert: #b83b2a;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ecm);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes hyphalFlow {
+  from {
+    stroke-dashoffset: 36;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.hyphal-flow-animated {
+  stroke-dasharray: 5 7;
+  animation: hyphalFlow 1.8s linear infinite;
+}
+
+.hyphal-flow-slow {
+  stroke-dasharray: 4 10;
+  animation: hyphalFlow 3.2s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hyphal-flow-animated,
+  .hyphal-flow-slow {
+    animation: none;
+  }
+}
+
+input[type="range"].sylva-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  background: var(--color-hairline-strong);
+  border-radius: 2px;
+  outline: none;
+}
+
+input[type="range"].sylva-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: var(--color-ink);
+  border: 2px solid var(--color-surface);
+  box-shadow: 0 0 0 1px var(--color-ink);
+  cursor: pointer;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].sylva-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+input[type="range"].sylva-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: var(--color-ink);
+  border: 2px solid var(--color-surface);
+  box-shadow: 0 0 0 1px var(--color-ink);
+  cursor: pointer;
+}

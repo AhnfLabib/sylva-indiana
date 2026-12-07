@@ -1,0 +1,6 @@
+{
+  "name": "Sylva Indiana",
+  "description": "Minimalist data-driven visualization of Indiana's tree canopy, fungal mycorrhizal symbioses, nutrient sharing networks, and regional forest resilience.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
